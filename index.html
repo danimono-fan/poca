@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>다니모노 첫번째 포카</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, tender: a thank-you gift to fans
+   IDEA a photocard binder with a handwritten letter tucked in front
+   PICTURE the five cards fanned out on a red winter band with falling snow
+   COLOUR santa red #E60012 band, snow white paper, pine #1E9E4A and butter #FFE14D accents
+   TYPE Jua display, Gaegu handwriting for the letter, Noto Sans KR text
+   LAYOUT band with title + fan; letter paper; binder pockets 5 across → 2 → 1 on phone */
+:root{color-scheme:light;--bg:#ffffff;--ink:#231a1e;--soft:#6d5f65;--red:#E60012;--pine:#1E9E4A;--butter:#FFE14D;--paper:#fffdf8;--rule:#f1d7dc;--pocket:#f6f2f3}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#141016;--ink:#f4eef0;--soft:#b9aab1;--paper:#221c22;--rule:#3a2c33;--pocket:#1d181c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141016;--ink:#f4eef0;--soft:#b9aab1;--paper:#221c22;--rule:#3a2c33;--pocket:#1d181c}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+.wrap{max-width:1100px;margin:0 auto}
+.band{padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden;padding-bottom:clamp(40px,6vw,80px)}
+.hero h1{font:400 clamp(38px,6vw,60px)/1.05 Jua,sans-serif;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.hero p{margin:0;font-size:17px;opacity:.95}
+.fan{position:relative;height:clamp(260px,40vw,420px);margin-top:clamp(18px,3vw,32px)}
+.fan img{position:absolute;left:50%;bottom:0;width:clamp(120px,19vw,200px);aspect-ratio:54/86;object-fit:cover;border-radius:10px;border:5px solid #fff;box-shadow:0 10px 24px rgba(80,0,10,.35);transform-origin:50% 120%}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
+@media(prefers-reduced-motion:reduce){.snow i{animation:none;display:none}}
+.letter{background:var(--paper);border:1px solid var(--rule);border-radius:14px;max-width:720px;margin:clamp(-60px,-5vw,-30px) auto 0;position:relative;padding:clamp(24px,4vw,44px) clamp(20px,4vw,48px);box-shadow:0 14px 40px rgba(60,20,30,.12);background-image:repeating-linear-gradient(to bottom,transparent 0 37px,var(--rule) 37px 38px);background-position:0 18px}
+.letter h2{font:400 30px/1.2 Jua,sans-serif;margin:0 0 10px;color:var(--red)}
+.letter .body{color:var(--ink);font:400 22px/38px Gaegu,cursive;white-space:pre-line;margin:0}
+.letter .sign{color:var(--ink);font:700 22px/38px Gaegu,cursive;text-align:right;margin:8px 0 0}
+.stamp{position:absolute;top:-22px;right:22px;width:58px;height:58px;border-radius:50%;background:var(--pine);color:#fff;display:grid;place-items:center;font:400 15px/1.1 Jua,sans-serif;text-align:center;transform:rotate(10deg);box-shadow:0 4px 10px rgba(0,0,0,.2)}
+h3{font:400 clamp(28px,4vw,36px)/1.1 Jua,sans-serif;margin:0 0 6px}
+.sub{color:var(--soft);margin:0 0 22px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.binder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.binder{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.binder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pocket{background:var(--pocket);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.flip{position:relative;aspect-ratio:54/86;border:0;padding:0;background:none;cursor:pointer;perspective:900px;border-radius:10px}
+.flip .in{position:absolute;inset:0;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:10px;backface-visibility:hidden;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.flip img.b{transform:rotateY(180deg)}
+.flip:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.tag{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--soft)}
+.tag b{font:400 22px Jua,sans-serif;color:var(--ink)}
+.btn{min-height:44px;border-radius:12px;border:0;font:700 15px "Noto Sans KR",sans-serif;padding:10px 14px;cursor:pointer;background:var(--red);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.line{background:transparent;color:var(--ink);border:1.5px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+.btn.sm{min-height:44px;font-size:14px;padding:8px 10px;width:100%}
+.btn:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
+.btn[disabled]{opacity:.55;cursor:wait}
+.msg{font-size:14px;color:var(--soft);min-height:1.6em;margin:0}
+.foot{border-top:1px solid var(--rule);color:var(--soft);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+.foot a{color:var(--ink)}
+.hint{background:color-mix(in srgb,var(--butter) 35%,var(--bg));border-radius:12px;padding:12px 14px;font-size:15px;margin:0 0 18px;display:none}
+</style>
+</head>
+<body>
+<header class="hero band">
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1>다니모모모들에게</h1>
+    <p>2026.12 첫번째 포카 · 원본 사진과 편지</p>
+    <div class="fan" id="fan" aria-hidden="true"></div>
+  </div>
+</header>
+
+<main>
+  <section class="band" style="padding-top:0">
+    <article class="letter" aria-label="편지">
+      <div class="stamp">2026<br>12</div>
+      <h2>다니모모모들에게 ♡</h2>
+      <p class="body" id="letter">2026년에 다니모모모모모모...들 덕에 너무 행복했어! ㅎㅎㅎ
+2026.12 첫번째 포카, 항상 고마워.
+내 포카가 뭐라고ㅜㅜ 이렇게 좋아해주고... 평범한 일반인인 내가 이렇게 과분한 사랑을 받다니.. 흐에엥
+2027년에도 잘 부탁해!
+나도 언제나 응원할게!</p>
+      <p class="sign">— 단</p>
+    </article>
+  </section>
+
+  <section class="band wrap" aria-labelledby="bt">
+    <h3 id="bt">포카 원본 사진</h3>
+    <p class="sub">카드를 누르면 뒷면이 보여요. 앞면·뒷면 원본을 고화질로 받을 수 있어요.</p>
+    <p class="hint" id="hint">버튼을 누르면 고화질 원본이 바로 받아져요. 10장을 한 번에 받으려면 구글 드라이브에서 '모두 다운로드'를 눌러 주세요.</p>
+    <div class="bar">
+      <button class="btn" id="all" type="button">사진 10장 한 번에 받기 (zip)</button>
+      <a class="btn line" href="https://drive.google.com/drive/folders/1ODCTMzdtEAyFD6X0iEfXnqtEc8Cb_uwO" target="_blank" rel="noopener">구글 드라이브에서 받기</a>
+    </div>
+    <p class="msg" id="msg" role="status"></p>
+    <div class="binder" id="binder"></div>
+  </section>
+</main>
+
+<footer class="band wrap foot">
+  <span>다니모노 · 단</span>
+  <a href="https://www.instagram.com/danimonoo">인스타그램 @danimonoo</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const CARDS = [
+  {k:"A", f:1, b:10},
+  {k:"B", f:2, b:7},
+  {k:"C", f:3, b:8},
+  {k:"D", f:6, b:9},
+  {k:"E", f:4, b:5}
+];
+const pad = n => String(n).padStart(2, "0");
+const photo = n => `photo_${pad(n)}.jpg`;
+const fname = n => `다니모노_포카_${pad(n)}.jpg`;
+
+// 부채처럼 펼친 포카
+const fan = document.getElementById("fan");
+fan.innerHTML = CARDS.map((c, i) => {
+  const a = (i - 2) * 11, x = (i - 2) * 44;
+  return `<img src="card_${c.k}_f.jpg" alt="" style="transform:translateX(calc(-50% + ${x}%)) rotate(${a}deg);z-index:${5 - Math.abs(i - 2)}">`;
+}).join("");
+
+// 눈
+const snow = document.getElementById("snow");
+let s = 7;
+const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+snow.innerHTML = Array.from({length: 36}, () => {
+  const sz = 3 + rnd() * 5;
+  return `<i style="left:${rnd() * 100}%;width:${sz}px;height:${sz}px;opacity:${.4 + rnd() * .5};animation-duration:${7 + rnd() * 9}s;animation-delay:${-rnd() * 16}s"></i>`;
+}).join("");
+
+// 바인더
+const binder = document.getElementById("binder");
+binder.innerHTML = CARDS.map(c => `
+  <div class="pocket">
+    <div class="tag"><b>${c.k}</b><span>${c.f}번 · ${c.b}번</span></div>
+    <button class="flip" type="button" id="flip-${c.k}" aria-label="${c.k} 포카 뒤집기">
+      <span class="in"><img class="f" src="card_${c.k}_f.jpg" alt="${c.k} 앞면"><img class="b" src="card_${c.k}_b.jpg" alt="${c.k} 뒷면"></span>
+    </button>
+    <button class="btn sm" type="button" data-n="${c.f}" id="dl-${c.f}">앞면 원본 받기</button>
+    <button class="btn sm line" type="button" data-n="${c.b}" id="dl-${c.b}">뒷면 원본 받기</button>
+  </div>`).join("");
+binder.addEventListener("click", e => {
+  const f = e.target.closest(".flip");
+  if (f) f.classList.toggle("on");
+});
+
+const msg = document.getElementById("msg");
+const say = t => { msg.textContent = t; };
+let dl = null;
+
+const fail = err => {
+  const code = err && err.code;
+  if (code === "declined") say("저장을 취소했어요.");
+  else if (code === "rate_limited") say("잠시 뒤에 다시 눌러 주세요.");
+  else if (code === "host_unavailable") say("이 앱에서는 저장이 안 돼요. 브라우저나 컴퓨터에서 열어 주세요.");
+  else say("저장하지 못했어요. 구글 드라이브에서 받아 주세요.");
+};
+
+async function saveOne(n, btn) {
+  if (!dl) return;
+  btn.disabled = true;
+  try {
+    const blob = await (await fetch(photo(n))).blob();
+    await dl.save({filename: fname(n), data: blob});
+    say(`${pad(n)}번 사진을 저장했어요.`);
+  } catch (err) { fail(err); }
+  btn.disabled = false;
+}
+
+async function saveAll(btn) {
+  if (!dl || !window.JSZip) { say("이 화면에서는 한 번에 받기가 안 돼요. 구글 드라이브를 이용해 주세요."); return; }
+  btn.disabled = true;
+  try {
+    const zip = new JSZip();
+    for (let n = 1; n <= 10; n++) {
+      say(`사진 모으는 중… ${n}/10`);
+      zip.file(fname(n), await (await fetch(photo(n))).blob());
+    }
+    say("압축하는 중…");
+    const blob = await zip.generateAsync({type: "blob"});
+    await dl.save({filename: "다니모노_포카_원본.zip", data: blob});
+    say("사진 10장을 저장했어요.");
+  } catch (err) { fail(err); }
+  btn.disabled = false;
+}
+
+binder.addEventListener("click", e => {
+  const b = e.target.closest("button[data-n]");
+  if (b) saveOne(Number(b.dataset.n), b);
+});
+document.getElementById("all").addEventListener("click", e => saveAll(e.currentTarget));
+
+const DRIVE = {1:"14SwBTSEjZ5Mc1xVSkifAFvgpZqv5Xead",2:"1LxoPT7A3WNInjEehKxaFtuvTcEX_p0TM",3:"1QrkM-VZF0UJUVO0Lw9jddzfGXZD_GPUO",4:"1YH_zbUS_3KaH4GmNeJsQeH37Wz7k5mFh",5:"1vJlDxT-sdSZSaJLaC4U4PdCpTfZZX0uk",6:"1urqudbhK20lY-r8_NgzUK6j7k9s-TjXJ",7:"120zK47vDTkzhzOUKfYbDlhQpb3hfmwZN",8:"1PdNW0_wDnBEl7vH-3JtxnhoQxLumAuAT",9:"19IV6g83X7Pne67LoTTzMEK7S6bNZWTAG",10:"1vA91mgrW-BZATBquL9xp7NDr_vPokGXS"};
+const noSave = () => {
+  document.getElementById("hint").style.display = "block";
+  document.getElementById("all").style.display = "none";
+  for (const b of binder.querySelectorAll("button[data-n]")) {
+    const a = document.createElement("a");
+    a.className = b.className;
+    a.href = "https://drive.google.com/uc?export=download&id=" + DRIVE[Number(b.dataset.n)];
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = b.textContent;
+    b.replaceWith(a);
+  }
+};
+(async () => {
+  dl = {save: async ({filename, data}) => {
+    const u = URL.createObjectURL(data);
+    const a = document.createElement("a");
+    a.href = u; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 10000);
+  }};
+})();
+}
+</script>
+</body>
+</html>

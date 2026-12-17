@@ -33,10 +33,11 @@ img{max-width:100%;display:block}
 .intro button{position:absolute;right:10px;bottom:10px;min-height:44px;border:0;border-radius:999px;padding:8px 14px;background:rgba(0,0,0,.55);color:#fff;font:700 14px "Noto Sans KR",sans-serif;cursor:pointer}
 .introdl{text-align:center;margin-top:14px;position:relative;z-index:1}
 .btn.dl{background:#fff;color:var(--red)}
-.bph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
-@media(max-width:700px){.bph{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
-.bph .pocket{padding:8px;gap:8px}
-.bph img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px}
+.bph-t{font:400 24px/1.2 Jua,sans-serif;margin:34px 0 12px;text-align:center}
+.bph{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+.bph .pocket{flex:0 0 calc((100% - 70px)/8);min-width:110px;padding:6px;gap:6px;scroll-snap-align:start}
+.bph img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
+.bph .btn{min-height:44px;font-size:13px;padding:6px 4px}
 .snow{position:absolute;inset:0;pointer-events:none}
 .snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh)}}
@@ -108,11 +109,12 @@ h3{font:400 clamp(28px,4vw,36px)/1.1 Jua,sans-serif;margin:0 0 6px}
 
   <section class="band wrap" aria-labelledby="vd">
     <h3 id="vd">보너스</h3>
-    <p class="sub">보너스 영상과 사진이에요. 버튼을 누르면 바로 받아져요.</p>
+    <p class="sub">보너스 영상이에요. 버튼을 누르면 바로 받아져요.</p>
     <div class="vid">
       <video src="poca_video2.mp4" poster="poca_video2_cover.jpg" controls playsinline preload="metadata"></video>
       <a class="btn" href="poca_video2.mp4" download="다니모노_보너스영상.mp4">다운받기</a>
     </div>
+    <h4 class="bph-t">추가 다운받기</h4>
     <div class="bph">
       <div class="pocket"><img src="bp_01_s.jpg" alt="보너스 사진 1" loading="lazy"><a class="btn line" href="bp_01.jpg" download="다니모노_보너스사진_01.jpg">다운받기</a></div>
       <div class="pocket"><img src="bp_02_s.jpg" alt="보너스 사진 2" loading="lazy"><a class="btn line" href="bp_02.jpg" download="다니모노_보너스사진_02.jpg">다운받기</a></div>

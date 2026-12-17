@@ -33,7 +33,11 @@ img{max-width:100%;display:block}
 .intro button{position:absolute;right:10px;bottom:10px;min-height:44px;border:0;border-radius:999px;padding:8px 14px;background:rgba(0,0,0,.55);color:#fff;font:700 14px "Noto Sans KR",sans-serif;cursor:pointer}
 .introdl{text-align:center;margin-top:14px;position:relative;z-index:1}
 .btn.dl{background:#fff;color:var(--red)}
-position:absolute;inset:0;pointer-events:none}
+.bph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+@media(max-width:700px){.bph{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.bph .pocket{padding:8px;gap:8px}
+.bph img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px}
+.snow{position:absolute;inset:0;pointer-events:none}
 .snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh)}}
 @media(prefers-reduced-motion:reduce){.snow i{animation:none;display:none}}

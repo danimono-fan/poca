@@ -28,6 +28,9 @@ img{max-width:100%;display:block}
 .hero p{margin:0;font-size:17px;opacity:.95}
 .fan{position:relative;height:clamp(260px,40vw,420px);margin-top:clamp(18px,3vw,32px)}
 .fan img{position:absolute;left:50%;bottom:0;width:clamp(120px,19vw,200px);aspect-ratio:54/86;object-fit:cover;border-radius:10px;border:5px solid #fff;box-shadow:0 10px 24px rgba(80,0,10,.35);transform-origin:50% 120%}
+.intro{position:relative;width:min(340px,78vw);margin:clamp(18px,3vw,28px) auto 0;border-radius:18px;overflow:hidden;border:5px solid #fff;box-shadow:0 12px 28px rgba(80,0,10,.35);background:#000;z-index:1}
+.intro video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
+.intro button{position:absolute;right:10px;bottom:10px;min-height:44px;border:0;border-radius:999px;padding:8px 14px;background:rgba(0,0,0,.55);color:#fff;font:700 14px "Noto Sans KR",sans-serif;cursor:pointer}
 .snow{position:absolute;inset:0;pointer-events:none}
 .snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh)}}
@@ -71,6 +74,10 @@ h3{font:400 clamp(28px,4vw,36px)/1.1 Jua,sans-serif;margin:0 0 6px}
   <div class="wrap">
     <h1>다니모모모들에게</h1>
     <p>2026.12 첫번째 포카 · 원본 사진과 편지</p>
+    <div class="intro">
+      <video id="introV" src="intro.mp4" poster="intro_cover.jpg" autoplay muted loop playsinline preload="auto"></video>
+      <button type="button" id="introS">🔇 소리 켜기</button>
+    </div>
     <div class="fan" id="fan" aria-hidden="true"></div>
   </div>
 </header>
@@ -233,6 +240,12 @@ const noSave = () => {
   }};
 })();
 }
+</script>
+<script>
+{const v=document.getElementById("introV"),b=document.getElementById("introS");
+v.muted=true;const go=()=>v.play().catch(()=>{});go();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)go()});
+b.addEventListener("click",()=>{v.muted=!v.muted;if(!v.muted){v.currentTime=0;go()}b.textContent=v.muted?"🔇 소리 켜기":"🔊 소리 끄기"});}
 </script>
 </body>
 </html>

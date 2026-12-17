@@ -38,6 +38,8 @@ img{max-width:100%;display:block}
 .letter .sign{color:var(--ink);font:700 22px/38px Gaegu,cursive;text-align:right;margin:8px 0 0}
 .stamp{position:absolute;top:-22px;right:22px;width:58px;height:58px;border-radius:50%;background:var(--pine);color:#fff;display:grid;place-items:center;font:400 15px/1.1 Jua,sans-serif;text-align:center;transform:rotate(10deg);box-shadow:0 4px 10px rgba(0,0,0,.2)}
 h3{font:400 clamp(28px,4vw,36px)/1.1 Jua,sans-serif;margin:0 0 6px}
+.vid{max-width:420px;margin:0 auto;text-align:center}
+.vid video{width:100%;border-radius:16px;display:block;margin:0 auto 14px;background:#000}
 .sub{color:var(--soft);margin:0 0 22px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
 .binder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
@@ -100,6 +102,14 @@ h3{font:400 clamp(28px,4vw,36px)/1.1 Jua,sans-serif;margin:0 0 6px}
     </div>
     <p class="msg" id="msg" role="status"></p>
     <div class="binder" id="binder"></div>
+  </section>
+  <section class="band wrap" aria-labelledby="vd">
+    <h3 id="vd">포카 영상</h3>
+    <p class="sub">포카 100장 포장하던 날 영상이에요. 버튼을 누르면 바로 받아져요.</p>
+    <div class="vid">
+      <video src="poca_video.mp4" poster="poca_video_cover.jpg" controls playsinline preload="metadata"></video>
+      <a class="btn" href="poca_video.mp4" download="다니모노_포카영상.mp4">영상 받기</a>
+    </div>
   </section>
 </main>
 

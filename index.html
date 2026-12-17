@@ -31,7 +31,9 @@ img{max-width:100%;display:block}
 .intro{position:relative;width:min(340px,78vw);margin:clamp(18px,3vw,28px) auto 0;border-radius:18px;overflow:hidden;border:5px solid #fff;box-shadow:0 12px 28px rgba(80,0,10,.35);background:#000;z-index:1}
 .intro video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
 .intro button{position:absolute;right:10px;bottom:10px;min-height:44px;border:0;border-radius:999px;padding:8px 14px;background:rgba(0,0,0,.55);color:#fff;font:700 14px "Noto Sans KR",sans-serif;cursor:pointer}
-.snow{position:absolute;inset:0;pointer-events:none}
+.introdl{text-align:center;margin-top:14px;position:relative;z-index:1}
+.btn.dl{background:#fff;color:var(--red)}
+position:absolute;inset:0;pointer-events:none}
 .snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh)}}
 @media(prefers-reduced-motion:reduce){.snow i{animation:none;display:none}}
@@ -78,6 +80,7 @@ h3{font:400 clamp(28px,4vw,36px)/1.1 Jua,sans-serif;margin:0 0 6px}
       <video id="introV" src="intro.mp4" poster="intro_cover.jpg" autoplay muted loop playsinline preload="auto"></video>
       <button type="button" id="introS">🔇 소리 켜기</button>
     </div>
+    <div class="introdl"><a class="btn dl" href="intro.mp4" download="다니모노_인사영상.mp4">⬇ 이 영상 받기</a></div>
     <div class="fan" id="fan" aria-hidden="true"></div>
   </div>
 </header>
@@ -99,6 +102,15 @@ h3{font:400 clamp(28px,4vw,36px)/1.1 Jua,sans-serif;margin:0 0 6px}
     </article>
   </section>
 
+  <section class="band wrap" aria-labelledby="vd">
+    <h3 id="vd">포카 영상</h3>
+    <p class="sub">포카 100장 포장하던 날 영상이에요. 버튼을 누르면 바로 받아져요.</p>
+    <div class="vid">
+      <video src="poca_video.mp4" poster="poca_video_cover.jpg" controls playsinline preload="metadata"></video>
+      <a class="btn" href="poca_video.mp4" download="다니모노_포카영상.mp4">영상 받기</a>
+    </div>
+  </section>
+
   <section class="band wrap" aria-labelledby="bt">
     <h3 id="bt">포카 원본 사진</h3>
     <p class="sub">카드를 누르면 뒷면이 보여요. 앞면·뒷면 원본을 고화질로 받을 수 있어요.</p>
@@ -109,14 +121,6 @@ h3{font:400 clamp(28px,4vw,36px)/1.1 Jua,sans-serif;margin:0 0 6px}
     </div>
     <p class="msg" id="msg" role="status"></p>
     <div class="binder" id="binder"></div>
-  </section>
-  <section class="band wrap" aria-labelledby="vd">
-    <h3 id="vd">포카 영상</h3>
-    <p class="sub">포카 100장 포장하던 날 영상이에요. 버튼을 누르면 바로 받아져요.</p>
-    <div class="vid">
-      <video src="poca_video.mp4" poster="poca_video_cover.jpg" controls playsinline preload="metadata"></video>
-      <a class="btn" href="poca_video.mp4" download="다니모노_포카영상.mp4">영상 받기</a>
-    </div>
   </section>
 </main>
 
